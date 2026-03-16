@@ -15,18 +15,23 @@ import { FileItem } from '../../models/file-item';
 	changeDetection: ChangeDetectionStrategy.OnPush, // 🚀 Performance optimization
 	template: `
 		<aside class="sidebar">
-			<div class="logo">
+			<!-- Logo/Brand -->
+			<div class="sidebar-header">
 				<div
 					class="logo-container"
 					(click)="folderSelect.emit(null)"
 					role="button"
-					tabindex="0">
-					<img src="logo-file-m.svg" alt="File Manager Logo" class="app-logo" />
-					<span class="logo-text">File Manager</span>
+					tabindex="0"
+					(keydown.enter)="folderSelect.emit(null)">
+					<div class="logo-icon">
+						<span class="material-symbols-outlined icon-filled">folder_open</span>
+					</div>
+					<span class="logo-text">FileHub</span>
 				</div>
 			</div>
 
-			<div class="main-actions">
+			<!-- Main Actions -->
+			<div class="sidebar-actions">
 				<input
 					#fileInput
 					type="file"
@@ -39,39 +44,49 @@ import { FileItem } from '../../models/file-item';
 					webkitdirectory
 					(change)="onFolderSelected($event)"
 					style="display: none" />
-				<button class="action-button primary" (click)="fileInput.click()">
-					<i class="material-icons">upload_file</i>
-					<span>Upload Files</span>
+
+				<button class="action-btn action-btn-primary" (click)="fileInput.click()">
+					<span class="material-symbols-outlined">upload_file</span>
+					<span class="action-btn-text">Upload Files</span>
 				</button>
-				<button class="action-button primary" (click)="folderInput.click()">
-					<i class="material-icons">drive_folder_upload</i>
-					<span>Upload Folder</span>
+
+				<button class="action-btn action-btn-secondary" (click)="folderInput.click()">
+					<span class="material-symbols-outlined">drive_folder_upload</span>
+					<span class="action-btn-text">Upload Folder</span>
 				</button>
-				<button class="action-button" (click)="createFolder.emit()">
-					<i class="material-icons">create_new_folder</i>
-					<span>New Folder</span>
+
+				<button class="action-btn action-btn-secondary" (click)="createFolder.emit()">
+					<span class="material-symbols-outlined">create_new_folder</span>
+					<span class="action-btn-text">New Folder</span>
 				</button>
 			</div>
 
-			<nav class="nav-items">
-				<button
-					class="nav-item"
-					[class.active]="!currentFolderId"
-					(click)="folderSelect.emit(null)">
-					<i class="material-icons">home</i>
-					<span>My Files</span>
-				</button>
+			<!-- Navigation -->
+			<nav class="sidebar-nav">
+				<div class="nav-section">
+					<button
+						class="nav-item"
+						[class.nav-item-active]="!currentFolderId"
+						(click)="folderSelect.emit(null)">
+						<span class="material-symbols-outlined">home</span>
+						<span class="nav-item-text">My Files</span>
+					</button>
+				</div>
 
-				<div class="folder-tree">
-					<ng-container *ngFor="let folder of folders">
+				<div class="nav-section" *ngIf="folders.length > 0">
+					<div class="nav-section-header">
+						<span class="nav-section-title">Folders</span>
+					</div>
+					<div class="nav-section-content">
 						<button
-							class="nav-item folder-item"
-							[class.active]="folder.id === currentFolderId"
+							*ngFor="let folder of folders"
+							class="nav-item nav-item-nested"
+							[class.nav-item-active]="folder.id === currentFolderId"
 							(click)="folderSelect.emit(folder.id)">
-							<i class="material-icons">folder</i>
-							<span>{{ folder.name }}</span>
+							<span class="material-symbols-outlined">folder</span>
+							<span class="nav-item-text">{{ folder.name }}</span>
 						</button>
-					</ng-container>
+					</div>
 				</div>
 			</nav>
 		</aside>

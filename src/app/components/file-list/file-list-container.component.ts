@@ -28,6 +28,7 @@ import {
 	filter,
 	combineLatest,
 	map,
+	take,
 } from 'rxjs';
 
 import { FileManagerFacade } from '../../core/facades/file-manager.facade';
@@ -160,14 +161,17 @@ export class FileListContainerComponent implements OnInit {
 	 * ✅ No validation logic in component
 	 */
 	onCreateFolder(): void {
-		combineLatest([
-			this.dialogService.promptCreateFolder(),
-			this.currentFolderId$
-		])
+		this.dialogService
+			.promptCreateFolder()
 			.pipe(
-				filter(([name]) => !!name), // Only proceed if name provided
-				switchMap(([name, folderId]) => 
-					this.facade.createFolder(name!, folderId || undefined)
+				filter(name => !!name), // Only proceed if name provided
+				switchMap(name =>
+					this.currentFolderId$.pipe(
+						take(1), // Take current value once, don't subscribe to changes
+						switchMap(folderId =>
+							this.facade.createFolder(name!, folderId ?? undefined)
+						)
+					)
 				),
 				this.destroyRef
 			)

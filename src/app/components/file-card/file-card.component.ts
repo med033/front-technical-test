@@ -14,35 +14,35 @@ interface FileTypeInfo {
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="file-card" [class.is-folder]="file.folder" (click)="onClick(file)">
-      <div class="file-preview" [style.backgroundColor]="fileTypeInfo.color + '15'">
+    <div class="card" [class.card-folder]="file.folder" (click)="onClick(file)">
+      <div class="card-preview" [style.backgroundColor]="fileTypeInfo.color + '15'">
         <!-- Image Preview -->
         @if (previewUrl) {
-          <img [src]="previewUrl" [alt]="file.name" class="preview-image">
+          <img [src]="previewUrl" [alt]="file.name" class="card-preview-image">
         }
         <!-- Icon Fallback -->
         @if (!previewUrl) {
-          <i class="material-icons" [style.color]="fileTypeInfo.color">
+          <span class="material-symbols-outlined card-icon icon-filled" [style.color]="fileTypeInfo.color">
             {{ fileTypeInfo.icon }}
-          </i>
+          </span>
         }
       </div>
-      
-      <div class="file-info">
-        <span class="file-name">{{ file.name }}</span>
-        <span class="file-type" *ngIf="!file.folder">{{ file.mimeType }}</span>
-        <span class="file-modified">Modified {{ file.modification | date:'medium' }}</span>
+
+      <div class="card-content">
+        <h3 class="card-title">{{ file.name }}</h3>
+        <p class="card-meta" *ngIf="!file.folder">{{ file.mimeType }}</p>
+        <p class="card-date">{{ file.modification | date:'MMM d, y' }}</p>
       </div>
-      
-      <div class="file-actions">
-        <button class="icon-button" *ngIf="!file.folder" (click)="onDownload($event, file)" title="Download">
-          <i class="material-icons">download</i>
+
+      <div class="card-actions">
+        <button class="card-action-btn" *ngIf="!file.folder" (click)="onDownload($event, file)" title="Download">
+          <span class="material-symbols-outlined">download</span>
         </button>
-        <button class="icon-button" (click)="onRename($event, file)" title="Rename">
-          <i class="material-icons">edit</i>
+        <button class="card-action-btn" (click)="onRename($event, file)" title="Rename">
+          <span class="material-symbols-outlined">edit</span>
         </button>
-        <button class="icon-button danger" (click)="onDelete($event, file)" title="Delete">
-          <i class="material-icons">delete</i>
+        <button class="card-action-btn card-action-btn-danger" (click)="onDelete($event, file)" title="Delete">
+          <span class="material-symbols-outlined">delete</span>
         </button>
       </div>
     </div>

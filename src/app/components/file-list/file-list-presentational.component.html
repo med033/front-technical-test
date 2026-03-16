@@ -1,14 +1,5 @@
-<div class="drive-layout">
-	<app-sidebar
-		[currentFolderId]="currentFolderId"
-		[folders]="rootFolders ?? []"
-		(createFolder)="onCreateFolderClick()"
-		(uploadFiles)="onFilesSelected($event)"
-		(uploadFolder)="onFolderSelected($event)"
-		(folderSelect)="onNavigateToFolder($event)">
-	</app-sidebar>
-
-	<main class="content w-100">
+<div class="app-layout">
+	<main class="main-content">
 		<app-breadcrumb
 			*ngIf="breadcrumbPath && breadcrumbPath.length > 0"
 			[path]="breadcrumbPath"
@@ -16,40 +7,43 @@
 		</app-breadcrumb>
 
 		<div
-			class="files-container"
+			class="content-container"
 			cdkDropList
 			(cdkDropListDropped)="filesDropped.emit($event.item.data)"
 			[cdkDropListData]="[]">
 			<!-- Drag overlay -->
-			<div *ngIf="isDraggingFile" class="drag-overlay">
-				<div class="drag-message">
-					<i class="material-icons">upload_file</i>
-					<p>Drop files here to upload</p>
+			<div *ngIf="isDraggingFile" class="overlay overlay-drag">
+				<div class="overlay-content">
+					<span class="material-symbols-outlined overlay-icon">upload_file</span>
+					<p class="overlay-text">Drop files here to upload</p>
 				</div>
 			</div>
 
 			<!-- Loading indicator -->
-			<div *ngIf="isLoading" class="loading-overlay">
-				<div class="loading-spinner">
-					<i class="material-icons rotating">sync</i>
-					<p>Loading...</p>
+			<div *ngIf="isLoading" class="overlay overlay-loading">
+				<div class="overlay-content">
+					<span class="material-symbols-outlined overlay-icon rotating">sync</span>
+					<p class="overlay-text">Loading...</p>
 				</div>
 			</div>
 
 			<!-- Upload indicator -->
-			<div *ngIf="isUploading" class="upload-overlay">
-				<div class="upload-progress">
-					<i class="material-icons rotating">cloud_upload</i>
-					<p>Uploading files...</p>
+			<div *ngIf="isUploading" class="overlay overlay-upload">
+				<div class="overlay-content">
+					<span class="material-symbols-outlined overlay-icon rotating">cloud_upload</span>
+					<p class="overlay-text">Uploading files...</p>
 				</div>
 			</div>
 
 			<!-- Folders Section -->
 			<section
-				class="section-folders"
+				class="content-section"
 				*ngIf="getFolders().length > 0">
-				<h2 class="section-title">Folders</h2>
-				<div class="files-grid">
+				<h2 class="section-heading">
+					<span class="material-symbols-outlined section-icon">folder</span>
+					Folders
+				</h2>
+				<div class="grid">
 					<app-file-card
 						*ngFor="let folder of getFolders()"
 						[file]="folder"
@@ -63,9 +57,12 @@
 			</section>
 
 			<!-- Files Section -->
-			<section class="section-files" *ngIf="getFiles().length > 0">
-				<h2 class="section-title">Files</h2>
-				<div class="files-grid">
+			<section class="content-section" *ngIf="getFiles().length > 0">
+				<h2 class="section-heading">
+					<span class="material-symbols-outlined section-icon">description</span>
+					Files
+				</h2>
+				<div class="grid">
 					<app-file-card
 						*ngFor="let file of getFiles()"
 						[file]="file"
@@ -81,10 +78,21 @@
 
 			<!-- Empty State -->
 			<div *ngIf="items && items.length === 0 && !isLoading" class="empty-state">
-				<i class="material-icons">folder_open</i>
-				<p>This folder is empty</p>
-				<p class="sub-text">Drag and drop files here or use the sidebar to upload</p>
+				<div class="empty-state-content">
+					<span class="material-symbols-outlined empty-state-icon icon-filled">folder_open</span>
+					<h3 class="empty-state-title">No files yet</h3>
+					<p class="empty-state-text">Drag and drop files here or use the sidebar to upload</p>
+				</div>
 			</div>
 		</div>
 	</main>
+
+	<app-sidebar
+		[currentFolderId]="currentFolderId"
+		[folders]="rootFolders ?? []"
+		(createFolder)="onCreateFolderClick()"
+		(uploadFiles)="onFilesSelected($event)"
+		(uploadFolder)="onFolderSelected($event)"
+		(folderSelect)="onNavigateToFolder($event)">
+	</app-sidebar>
 </div>

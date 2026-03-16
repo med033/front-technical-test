@@ -14,78 +14,33 @@ import { FileItem } from '../../models/file-item';
 	imports: [CommonModule],
 	changeDetection: ChangeDetectionStrategy.OnPush, // 🚀 Performance optimization
 	template: `
-		<nav class="breadcrumb-nav" aria-label="Folder navigation">
-			<ol class="breadcrumb mb-0">
+		<nav class="breadcrumb-container" aria-label="Folder navigation">
+			<ol class="breadcrumb-list">
 				<li class="breadcrumb-item">
 					<button
-						class="btn btn-link p-0 text-decoration-none"
-						(click)="navigate.emit(null)">
-						<i class="material-icons align-middle">home</i>
-						<span class="ms-1">Root</span>
+						class="breadcrumb-link"
+						(click)="navigate.emit(null)"
+						type="button">
+						<span class="material-symbols-outlined breadcrumb-home-icon">home</span>
+						<span class="breadcrumb-text">My Files</span>
 					</button>
 				</li>
 
 				@for (item of path; track item.id) {
 					<li class="breadcrumb-item">
+						<span class="breadcrumb-separator material-symbols-outlined">chevron_right</span>
 						<button
-							class="btn btn-link p-0 text-decoration-none"
-							(click)="navigate.emit(item.id)">
-							{{ item.name }}
+							class="breadcrumb-link"
+							(click)="navigate.emit(item.id)"
+							type="button">
+							<span class="breadcrumb-text">{{ item.name }}</span>
 						</button>
 					</li>
 				}
 			</ol>
 		</nav>
 	`,
-	styles: [
-		`
-			.breadcrumb-nav {
-				padding: 12px 24px;
-				background-color: #f8fafd;
-			}
-
-			.breadcrumb {
-				display: flex;
-				align-items: center;
-				flex-wrap: wrap;
-				gap: 8px;
-			}
-
-			.breadcrumb-item {
-				display: flex;
-				align-items: center;
-				color: #5f6368;
-
-				&::before {
-					content: '>';
-					padding: 0 8px;
-					color: #5f6368;
-				}
-
-				&:first-child::before {
-					display: none;
-				}
-
-				button {
-					color: #1a73e8;
-
-					&:hover {
-						color: #174ea6;
-					}
-
-					.material-icons {
-						font-size: 20px;
-					}
-				}
-
-				&:last-child button {
-					color: #202124;
-					cursor: default;
-					pointer-events: none;
-				}
-			}
-		`,
-	],
+	styleUrls: ['./breadcrumb.component.scss'],
 })
 export class BreadcrumbComponent {
 	@Input() path: FileItem[] = [];
